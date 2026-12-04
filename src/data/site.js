@@ -310,3 +310,15 @@ export const services = {
     },
   ],
 };
+
+// "icon" must match a key in Marquee.js. Add or remove tools freely.
+export const tools = [
+  { icon: "notion", label: "Notion" },
+  { icon: "canva", label: "Canva" },
+  { icon: "python", label: "Python" },
+  { icon: "django", label: "Django" },
+  { icon: "mysql", label: "MySQL" },
+  { icon: "git", label: "Git" },
+  { icon: "github", label: "GitHub" },
+  { icon: "cisco", label: "Cisco" },
+];

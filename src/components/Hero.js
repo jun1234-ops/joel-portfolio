@@ -41,24 +41,31 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Photo side */}
-        <div className="relative mx-auto h-80 w-80 md:h-96 md:w-96">
-          <div className="h-full w-full overflow-hidden rounded-full border-8 border-brand-amber bg-[#0a1606]">
+               {/* Photo side */}
+        <div className="relative mx-auto w-72 md:w-80">
+          {/* Amber shape behind the photo */}
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-4 -right-4 h-full w-full rounded-[2.5rem] bg-brand-amber"
+          />
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-[#0a1606]">
             <Image
               src={profile.photo}
               alt={`Portrait of ${profile.name}`}
               width={800}
               height={1000}
-              sizes="(min-width: 768px) 384px, 320px"
+              sizes="(min-width: 768px) 320px, 288px"
               priority
-              className="h-full w-full origin-bottom scale-90 object-cover object-top"
+              className="h-full w-full object-cover object-top"
             />
           </div>
 
-          <span className="absolute -left-4 bottom-12 whitespace-nowrap rounded-full bg-brand-green px-4 py-2 text-xs font-medium text-white shadow-lg">
+          {/* Tags sit low, over the jacket, so they never cover your face */}
+          <span className="absolute -left-6 bottom-14 whitespace-nowrap rounded-full bg-brand-green px-4 py-2 text-xs font-medium text-white shadow-lg">
             {profile.floatingTags[0]}
           </span>
-          <span className="absolute -right-4 top-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-medium text-brand-green shadow-lg">
+          <span className="absolute -right-8 bottom-32 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-medium text-brand-green shadow-lg">
             {profile.floatingTags[1]}
           </span>
         </div>
