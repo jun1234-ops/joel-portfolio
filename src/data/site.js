@@ -311,14 +311,21 @@ export const services = {
   ],
 };
 
-// "icon" must match a key in Marquee.js. Add or remove tools freely.
+// "icon" is the exact name from react-icons/si. If a logo doesn't exist,
+// the strip shows a lettered badge instead, so nothing ever breaks.
 export const tools = [
-  { icon: "notion", label: "Notion" },
-  { icon: "canva", label: "Canva" },
-  { icon: "python", label: "Python" },
-  { icon: "django", label: "Django" },
-  { icon: "mysql", label: "MySQL" },
-  { icon: "git", label: "Git" },
-  { icon: "github", label: "GitHub" },
-  { icon: "cisco", label: "Cisco" },
+  { icon: "SiNotion", label: "Notion" },
+  { icon: "SiCanva", label: "Canva" },
+  { icon: "SiPython", label: "Python" },
+  { icon: "SiDjango", label: "Django" },
+  { icon: "SiMysql", label: "MySQL" },
+  { icon: "SiGit", label: "Git" },
+  { icon: "SiGithub", label: "GitHub" },
+  { icon: "SiCisco", label: "Cisco" },
+  { icon: "SiJira", label: "Jira" },
+  { icon: "SiTrello", label: "Trello" },
+  { icon: "SiSlack", label: "Slack" },
+  { icon: "SiFigma", label: "Figma" },
+  { icon: "SiClickup", label: "ClickUp" },
+  { icon: "SiGoogle", label: "Google Workspace" },
 ];

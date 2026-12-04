@@ -1,26 +1,5 @@
-import {
-  SiNotion,
-  SiCanva,
-  SiPython,
-  SiDjango,
-  SiMysql,
-  SiGit,
-  SiGithub,
-  SiCisco,
-} from "react-icons/si";
+import * as SimpleIcons from "react-icons/si";
 import { tools } from "@/data/site";
-
-// Which logo goes with each "icon" key in site.js
-const icons = {
-  notion: SiNotion,
-  canva: SiCanva,
-  python: SiPython,
-  django: SiDjango,
-  mysql: SiMysql,
-  git: SiGit,
-  github: SiGithub,
-  cisco: SiCisco,
-};
 
 export default function Marquee() {
   // The list is doubled so the loop never shows a gap
@@ -30,13 +9,24 @@ export default function Marquee() {
     <div className="overflow-hidden bg-brand-amber py-5 text-brand-green">
       <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap">
         {items.map((tool, i) => {
-          const Icon = icons[tool.icon];
+          // Looks the logo up by name. Missing logos return undefined.
+          const Icon = SimpleIcons[tool.icon];
+
           return (
             <span
               key={i}
               className="flex items-center gap-3 text-lg font-bold"
             >
-              <Icon size={26} aria-hidden="true" />
+              {Icon ? (
+                <Icon size={26} aria-hidden="true" />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex h-[26px] w-[26px] items-center justify-center rounded-md bg-brand-green text-sm text-brand-amber"
+                >
+                  {tool.label[0]}
+                </span>
+              )}
               {tool.label}
             </span>
           );
