@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import Services from "@/components/Services";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <Reveal><Services /></Reveal>
         <Reveal><About /></Reveal>
         <Reveal><Journey /></Reveal>
         <Reveal><Achievements /></Reveal>

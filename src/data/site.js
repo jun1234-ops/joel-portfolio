@@ -3,22 +3,26 @@
 export const profile = {
   name: "Joel Tochi",
   greeting: "Hello There!",
-  title: "Your Headline Title Here",
+  headline:
+    "Tech Operations & Project Coordination · QA · IT Support · Client Onboarding",
+  // The roles that type out in the hero
+    roles: ["Project Coordinator", "IT Support Specialist"],
+
   intro:
-    "A short intro about who you are and what you do will go here. Placeholder text for now.",
+    "A Computer Science graduate who makes technology work for people. I turn business requirements into shipped features, catch problems before users do, and follow up until nothing falls through the cracks.",
+  photo: "/images/joel.jpg",
   primaryButton: { label: "View My Journey", href: "#journey" },
   secondaryButton: { label: "Download CV", href: "#" },
-  floatingTags: ["Tag One", "Tag Two"],
+  floatingTags: ["Computer Science Graduate", "Open to opportunities"],
   skills: [
-    "Skill One",
-    "Skill Two",
-    "Skill Three",
-    "Skill Four",
-    "Skill Five",
-    "Skill Six",
+    "Project Coordination",
+    "QA & Testing",
+    "Client Onboarding",
+    "IT Support",
+    "Product Support",
+    "Cybersecurity Awareness",
   ],
 };
-
 // The full map of the portfolio. We'll build each one properly later.
 export const sections = [
   {
@@ -276,5 +280,33 @@ export const contact = {
     { icon: "x", label: "X (Twitter)", handle: "@your-handle", href: null },
     { icon: "instagram", label: "Instagram", handle: "@your-handle", href: null },
     { icon: "whatsapp", label: "WhatsApp", handle: "+234 000 000 0000", href: null },
+  ],
+};
+
+export const services = {
+  label: "Services",
+  title: "What I",
+  highlight: "Do",
+  items: [
+    {
+      icon: "project",
+      title: "Project Coordination",
+      text: "I turn business requirements into clear features, timelines and priorities, then follow up until things ship.",
+    },
+    {
+      icon: "qa",
+      title: "Testing & QA",
+      text: "Bug tracking, feature checks and honest feedback before users find the problems.",
+    },
+    {
+      icon: "support",
+      title: "IT Support & Client Onboarding",
+      text: "Demos and walkthroughs that help people actually use what was built, and fast fixes when something breaks.",
+    },
+    {
+      icon: "security",
+      title: "Cybersecurity Awareness",
+      text: "I've taught 100+ students and community members how to spot phishing and protect their accounts.",
+    },
   ],
 };

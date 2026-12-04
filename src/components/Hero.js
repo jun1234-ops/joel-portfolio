@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { profile } from "@/data/site";
+import TypingText from "./TypingText";
 
 export default function Hero() {
   return (
@@ -13,11 +15,15 @@ export default function Hero() {
           <h1 className="mt-6 text-4xl font-bold leading-tight md:text-5xl">
             I&apos;m{" "}
             <span className="italic text-brand-amber">{profile.name}</span>
-            <br />
-            {profile.title}
+            <span className="mt-2 block min-h-[2.5em] text-3xl md:min-h-[1.25em] md:text-4xl">
+              <TypingText words={profile.roles} />
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-md text-foreground/70">{profile.intro}</p>
+          <p className="mt-4 text-sm font-medium text-brand-green dark:text-brand-amber">
+            {profile.headline}
+          </p>
+          <p className="mt-4 max-w-md text-foreground/70">{profile.intro}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -35,26 +41,24 @@ export default function Hero() {
           </div>
         </div>
 
-                {/* Photo placeholder side */}
+        {/* Photo side */}
         <div className="relative mx-auto h-80 w-80 md:h-96 md:w-96">
-          {/* The circle clips the photo only */}
-          <div className="flex h-full w-full items-end justify-center overflow-hidden rounded-full bg-brand-amber">
-            <svg
-              viewBox="0 0 100 100"
-              className="h-full w-full text-brand-green/80"
-              fill="currentColor"
-              aria-label="Photo placeholder"
-            >
-              <circle cx="50" cy="38" r="16" />
-              <path d="M18 100c0-20 14-34 32-34s32 14 32 34z" />
-            </svg>
+          <div className="h-full w-full overflow-hidden rounded-full border-8 border-brand-amber bg-[#0a1606]">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={800}
+              height={1000}
+              sizes="(min-width: 768px) 384px, 320px"
+              priority
+              className="h-full w-full origin-bottom scale-90 object-cover object-top"
+            />
           </div>
 
-          {/* Tags sit outside the clip, so they can overhang the edge */}
-          <span className="absolute -left-4 bottom-12 rounded-full bg-brand-green px-4 py-2 text-xs font-medium text-white shadow-lg">
+          <span className="absolute -left-4 bottom-12 whitespace-nowrap rounded-full bg-brand-green px-4 py-2 text-xs font-medium text-white shadow-lg">
             {profile.floatingTags[0]}
           </span>
-          <span className="absolute -right-4 top-1/2 rounded-full bg-white px-4 py-2 text-xs font-medium text-brand-green shadow-lg">
+          <span className="absolute -right-4 top-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-medium text-brand-green shadow-lg">
             {profile.floatingTags[1]}
           </span>
         </div>
