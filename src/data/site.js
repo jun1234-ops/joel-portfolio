@@ -137,17 +137,27 @@ export const journey = [
 export const about = {
   label: "About Me",
   title: "Who is",
+  hook: "Features slipping? Bugs showing up after launch? Nobody has the full picture? If you nodded at even one, I can help.",
   bio: [
-    "First paragraph of your story goes here. Where you come from and what shaped you. Placeholder text.",
-    "Second paragraph: what you do now, what drives you, and where you are heading.",
+    "I'm a Computer Science graduate who makes technology work for people. I started out building software with Python, Django and MySQL, then moved to the side where products meet real users: coordinating teams, testing, and onboarding clients.",
+    "I listen first, keep things clear, and follow up until everyone knows what happens next. I understand code well enough to talk to developers, and I explain things plainly enough that everyone else can follow.",
+    "Away from the desk, I teach people how to spot phishing and protect their accounts. I've trained 100+ students and community members so far. I graduated from FUTO with a CGPA of 4.42 / 5.0 (Second Class Upper).",
   ],
+  quote:
+    "My job is to make sure nothing falls through the cracks and everyone knows what happens next.",
   stats: [
-    { value: 5, suffix: "+", label: "Projects Completed" },
-    { value: 3, suffix: "+", label: "Certifications" },
-    { value: 4, suffix: "+", label: "Years of Experience" },
+    { value: 100, suffix: "+", label: "People trained on cybersecurity" },
+    { value: 8, suffix: "", label: "Certifications" },
+    { value: 3, suffix: "+", label: "Years of experience" },
   ],
-  beyondWork: ["Interest One", "Interest Two", "Interest Three", "Value One"],
+  beyondWork: [
+    "Community cybersecurity educator",
+    "Video & content creation",
+    "Notion & workflow automation",
+    "Always learning",
+  ],
   cv: { label: "Download CV", href: "#" },
+  signature: "Joel Tochi",
 };
 
 export const achievementCategories = [

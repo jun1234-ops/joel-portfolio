@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { about, profile } from "@/data/site";
 
@@ -46,31 +47,22 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-24 bg-brand-green py-20 text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
-        {/* Photo placeholder */}
-        <div className="relative mx-auto h-72 w-72 md:h-96 md:w-96">
-          <div className="flex h-full w-full items-end justify-center overflow-hidden rounded-full bg-brand-amber">
-            <svg
-              viewBox="0 0 100 100"
-              className="h-full w-full text-brand-green/80"
-              fill="currentColor"
-              aria-label="Photo placeholder"
-            >
-              <circle cx="50" cy="38" r="16" />
-              <path d="M18 100c0-20 14-34 32-34s32 14 32 34z" />
-            </svg>
+        {/* Photo */}
+        <div className="relative mx-auto w-72 md:w-80">
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-4 -left-4 h-full w-full rounded-[2.5rem] bg-brand-amber"
+          />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-[#0a1606]">
+            <Image
+              src={profile.photo}
+              alt={`Portrait of ${profile.name}`}
+              width={800}
+              height={1000}
+              sizes="(min-width: 768px) 320px, 288px"
+              className="h-full w-full object-cover object-top"
+            />
           </div>
-          {about.beyondWork.slice(0, 2).map((tag, i) => (
-            <span
-              key={tag}
-              className={`absolute rounded-full px-4 py-2 text-xs font-medium shadow-lg ${
-                i === 0
-                  ? "-left-4 bottom-16 bg-white text-brand-green"
-                  : "-right-4 bottom-32 bg-brand-amber text-brand-green"
-              }`}
-            >
-              {tag}
-            </span>
-          ))}
         </div>
 
         {/* Text */}
@@ -84,11 +76,19 @@ export default function About() {
             <span className="italic text-brand-amber">{profile.name}?</span>
           </h2>
 
-          <div className="mt-6 space-y-4 text-white/80">
+          <p className="mt-5 font-medium italic text-brand-amber">
+            {about.hook}
+          </p>
+
+          <div className="mt-5 space-y-4 text-white/80">
             {about.bio.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
+
+          <blockquote className="mt-6 border-l-4 border-brand-amber pl-4 text-lg font-medium italic">
+            {about.quote}
+          </blockquote>
 
           {/* Stats */}
           <div className="mt-8 grid grid-cols-3 gap-4">
@@ -117,12 +117,22 @@ export default function About() {
             ))}
           </div>
 
-          <a
-            href={about.cv.href}
-            className="mt-8 inline-block rounded-full bg-brand-amber px-6 py-3 text-sm font-medium text-brand-green transition hover:opacity-90"
-          >
-            {about.cv.label}
-          </a>
+          {/* CV button + signature */}
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <a
+              href={about.cv.href}
+              className="rounded-full bg-brand-amber px-6 py-3 text-sm font-medium text-brand-green transition hover:opacity-90"
+            >
+              {about.cv.label}
+            </a>
+                       <span
+              aria-hidden="true"
+              style={{ fontFamily: "var(--font-signature), cursive" }}
+              className="text-4xl text-brand-amber"
+            >
+              {about.signature}
+            </span>
+          </div>
         </div>
       </div>
     </section>

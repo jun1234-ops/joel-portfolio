@@ -1,9 +1,13 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Dancing_Script } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
+  subsets: ["latin"],
+});
+const signature = Dancing_Script({
+  variable: "--font-signature",
   subsets: ["latin"],
 });
 
@@ -37,7 +41,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} h-full antialiased`}
+            className={`${jakarta.variable} ${signature.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <Script
