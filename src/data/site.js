@@ -145,15 +145,22 @@ export const journey = [
     details: ["Issued by HubSpot Academy"],
     evidence: [{ label: "Certificate", src:"/evidence/social.png", link:"https://app-eu1.hubspot.com/academy/achievements/jv8pqcp4/en/1/joel-tochi/social-media-marketing-certification-ii" }],
   },
-  {
+    {
     id: 7,
     category: "Experience",
     title: "Virtual Assistant",
     place: "Team Xcel · Owerri",
     period: "Mar 2023 – Dec 2025",
-    summary: "Remote administrative and virtual assistance work.",
-    details: ["Add one or two things you handled here"],
-    evidence: [{ label: "Reference letter", src: null, link: null }],
+    summary:
+      "Remote virtual assistant work that grew into design, social media and data organisation skills.",
+    details: [
+      "Started and ran my own official Instagram and LinkedIn accounts, building my personal brand from scratch",
+      "Learned design with Canva and used it for real content",
+      "Helped small businesses organise their data",
+      "Managed social media accounts",
+      "Built the everyday soft skills of remote client work",
+    ],
+    evidence: [{ label: "Screenshot of work", src: null, link: null }],
   },
   {
     id: 8,
@@ -222,28 +229,35 @@ export const journey = [
     details: ["Issued by Cisco"],
     evidence: [{ label: "Certificate", src: "/evidence/cisco.png", link: "https://www.credly.com/badges/945a7761-3fbf-4ce4-aaab-e23e84dcd855/linked_in_profile" }],
   },
-  {
+    {
     id: 14,
     category: "Training",
     title: "Cybersecurity Awareness Educator",
-    place: "Students & community (ISC² community educator)",
-    period: "Add dates",
+    place: "Community school and public outreach · Owerri, Imo State",
+    period: "Add year",
     summary:
       "Taught 100+ students and community members how to spot phishing and protect their accounts.",
-    details: ["Add where you taught and what the sessions covered"],
+    details: [
+      "Started with classes at a community school in Owerri",
+      "Took the message to the streets and markets, reaching both young and old",
+      "Kept the lessons practical: recognising phishing and securing accounts",
+    ],
     evidence: [{ label: "Photo from a session", src: null, link: null }],
   },
-  {
+    {
     id: 15,
     category: "Training",
     title: "SIWES / Industrial Training",
     place: "Add organisation",
-    period: "Add dates",
-    summary: "Add what you did and learned during your industrial training.",
-    details: ["A responsibility you handled", "Something you learned"],
+    period: "200 level · add year",
+    summary:
+      "Industrial training placement during my 200 level, in a data science-related area.",
+    details: [
+      "Add the tasks you handled once you check your logbook",
+    ],
     evidence: [
-      { label: "Training letter", src: null, link: null },
       { label: "Logbook page", src: null, link: null },
+      { label: "Acceptance letter", src: null, link: null },
     ],
   },
 ];
@@ -281,40 +295,54 @@ export const achievementCategories = [
   "Personal",
 ];
 
-// src: null shows a placeholder. When you have a real file, put it in
-// public/evidence/ and set src: "/evidence/your-file.jpg"
 export const achievements = [
   {
     id: 1,
     category: "Academic",
-    title: "Achievement Title One",
-    date: "Month 20XX",
+    title: "Graduated with Second Class Upper Honours",
+    date: "Aug 2025",
     description:
-      "What you achieved and why it mattered. Placeholder text for now.",
+      "Completed a B.Sc. in Computer Science at the Federal University of Technology, Owerri, with a CGPA of 4.42 / 5.0.",
     evidence: [
-      { label: "Certificate", src: null },
-      { label: "Photo", src: null },
+      { label: "Degree certificate", src: null },
+      { label: "Graduation photo", src: null },
     ],
   },
   {
     id: 2,
-    category: "Professional",
-    title: "Achievement Title Two",
-    date: "Month 20XX",
-    description: "A win at work, a problem you solved, or a result you delivered.",
-    evidence: [{ label: "Screenshot", src: null }],
+    category: "Academic",
+    title: "Led project teams at FUTO",
+    date: "2020 – 2025",
+    description:
+      "Took on leadership of university project teams, which is where my coordination skills began.",
+    evidence: [{ label: "Project photo", src: null }],
   },
   {
     id: 3,
+    category: "Professional",
+    title: "Coordinated two products at once",
+    date: "Jan – Oct 2026",
+    description:
+      "Managed delivery, testing and client onboarding for FoodiBanc and Sandwich AI together in a fast-paced startup.",
+    evidence: [{ label: "Work screenshot", src: null }],
+  },
+  {
+    id: 4,
+    category: "Professional",
+    title: "Earned 8 certifications in two years",
+    date: "Dec 2024 – Nov 2026",
+    description:
+      "Built skills across cybersecurity, project management, workflow automation, video and marketing, each with a verifiable credential.",
+    evidence: [{ label: "See my Journey section", src: null }],
+  },
+  {
+    id: 5,
     category: "Personal",
-    title: "Achievement Title Three",
-    date: "Month 20XX",
-    description: "A personal milestone or a moment of growth you're proud of.",
-    evidence: [
-      { label: "Photo", src: null },
-      { label: "Letter", src: null },
-      { label: "Document", src: null },
-    ],
+    title: "Taught 100+ people to spot phishing",
+    date: "Owerri, Imo State",
+    description:
+      "Ran cybersecurity awareness classes at a community school, then in streets and markets for old and young.",
+    evidence: [{ label: "Photo from outreach", src: null }],
   },
 ];
 
