@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { journey, journeyCategories } from "@/data/site";
+import { EvidenceThumb, Lightbox } from "./EvidenceViewer";
 
-// Badge colours for each category
 const badgeStyles = {
   Education: "bg-brand-green text-white",
   Experience: "bg-brand-amber text-brand-green",
@@ -12,14 +12,43 @@ const badgeStyles = {
     "border border-brand-green text-brand-green dark:border-brand-amber dark:text-brand-amber",
 };
 
+const INITIAL_COUNT = 6;
+
 export default function Journey() {
   const [filter, setFilter] = useState("All");
   const [openId, setOpenId] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [progress, setProgress] = useState(0);
+  const listRef = useRef(null);
 
-  const visible =
+  const filtered =
     filter === "All"
       ? journey
       : journey.filter((item) => item.category === filter);
+
+  // In the "All" view, start with a short list
+  const limited = filter === "All" && !showAll;
+  const visible = limited ? filtered.slice(0, INITIAL_COUNT) : filtered;
+
+  // Draws the amber line down the timeline as you scroll
+  useEffect(() => {
+    function update() {
+      const el = listRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const reached = window.innerHeight * 0.6 - rect.top;
+      setProgress(Math.min(1, Math.max(0, reached / rect.height)));
+    }
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [visible.length, openId]);
 
   function changeFilter(category) {
     setFilter(category);
@@ -55,17 +84,26 @@ export default function Journey() {
       </div>
 
       {/* Timeline */}
-      <ol className="relative ml-3 mt-10 border-l-2 border-brand-green/30 dark:border-brand-amber/30">
+      <ol ref={listRef} className="relative ml-3 mt-10">
+        {/* Grey track, then the amber line that fills as you scroll */}
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-0 h-full w-0.5 bg-brand-green/20 dark:bg-brand-amber/20"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-0 w-0.5 bg-brand-amber"
+          style={{ height: `${progress * 100}%` }}
+        />
+
         {visible.map((item) => {
           const isOpen = openId === item.id;
 
           return (
             <li key={item.id} className="relative mb-8 pl-8">
-              {/* Dot on the line */}
-              <span className="absolute -left-[9px] top-7 h-4 w-4 rounded-full border-4 border-background bg-brand-amber" />
+              <span className="absolute -left-[7px] top-7 h-4 w-4 rounded-full border-4 border-background bg-brand-amber" />
 
               <div className="rounded-2xl bg-surface">
-                {/* Clickable header */}
                 <button
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   aria-expanded={isOpen}
@@ -94,7 +132,6 @@ export default function Journey() {
                   </span>
                 </button>
 
-                {/* Expandable area */}
                 <div
                   className={`grid transition-all duration-300 ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
@@ -109,18 +146,32 @@ export default function Journey() {
                       </ul>
 
                       <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-foreground/50">
-                        Evidence
+                        Evidence · click to view
                       </p>
-                      <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                        {item.evidence.map((label, i) => (
-                          <div
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {item.evidence.map((ev, i) => (
+                          <EvidenceThumb
                             key={i}
-                            className="flex h-24 items-center justify-center rounded-xl border-2 border-dashed border-foreground/20 px-3 text-center text-xs text-foreground/50"
-                          >
-                            {label} (placeholder)
-                          </div>
+                            item={ev}
+                            onOpen={setSelected}
+                          />
                         ))}
                       </div>
+
+                      {/* Credential link, shown only when you add one */}
+                      {item.evidence
+                        .filter((ev) => ev.link)
+                        .map((ev, i) => (
+                          <a
+                            key={i}
+                            href={ev.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-block text-sm font-medium text-brand-green hover:text-brand-amber dark:text-brand-amber dark:hover:text-white"
+                          >
+                            Verify credential →
+                          </a>
+                        ))}
                     </div>
                   </div>
                 </div>
@@ -129,6 +180,19 @@ export default function Journey() {
           );
         })}
       </ol>
+
+      {limited && filtered.length > INITIAL_COUNT && (
+        <button
+          onClick={() => setShowAll(true)}
+          className="mt-2 rounded-full border border-foreground/30 px-6 py-3 text-sm font-medium transition hover:bg-foreground hover:text-background"
+        >
+          Show all {filtered.length} entries
+        </button>
+      )}
+
+      {selected && (
+        <Lightbox item={selected} onClose={() => setSelected(null)} />
+      )}
     </section>
   );
 }
