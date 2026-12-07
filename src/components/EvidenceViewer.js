@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 
 // Small clickable box. Shows the image if there is one, a placeholder if not.
 export function EvidenceThumb({ item, onOpen }) {
@@ -10,13 +11,20 @@ export function EvidenceThumb({ item, onOpen }) {
     <button
       onClick={() => onOpen(item)}
       aria-label={`View evidence: ${item.label}`}
-      className="flex h-20 w-24 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-foreground/20 bg-background text-center text-xs text-foreground/50 transition hover:border-brand-amber hover:text-brand-amber"
+      className="flex h-24 w-32 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-foreground/20 bg-background text-center text-xs text-foreground/50 transition hover:border-brand-amber hover:text-brand-amber"
     >
       {item.src && !isPdf ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.src} alt={item.label} className="h-full w-full object-cover" />
+        <img
+          src={item.src}
+          alt={item.label}
+          className="h-full w-full object-cover object-top"
+        />
       ) : (
-        <span className="px-2">{isPdf ? "PDF: " : ""}{item.label}</span>
+        <span className="px-2">
+          {isPdf ? "PDF: " : ""}
+          {item.label}
+        </span>
       )}
     </button>
   );
@@ -40,17 +48,17 @@ export function Lightbox({ item, onClose }) {
   if (!item) return null;
   const isPdf = item.src && item.src.endsWith(".pdf");
 
-  return (
+  const viewer = (
     <div
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/85 p-4"
     >
       <button
         onClick={onClose}
         aria-label="Close viewer"
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-black"
+        className="fixed right-4 top-4 z-[210] flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-black shadow-lg"
       >
         ✕
       </button>
@@ -58,14 +66,14 @@ export function Lightbox({ item, onClose }) {
       {/* Clicking inside the content should not close the viewer */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85vh] w-full max-w-3xl text-center"
+        className="w-full max-w-4xl text-center"
       >
         {item.src && !isPdf ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={item.src}
             alt={item.label}
-            className="mx-auto max-h-[75vh] rounded-xl object-contain"
+            className="mx-auto max-h-[80vh] w-auto max-w-full rounded-xl bg-white object-contain"
           />
         ) : isPdf ? (
           <a
@@ -85,4 +93,7 @@ export function Lightbox({ item, onClose }) {
       </div>
     </div>
   );
+
+  // Render at the top level of the page, outside any animated section
+  return createPortal(viewer, document.body);
 }
